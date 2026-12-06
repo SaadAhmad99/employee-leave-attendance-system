@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Record Attendance | ELAMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/navigation :: shell}"></div>
+<main class="page-content">
+
+    <h1>Record Employee Attendance</h1>
+    <p>Record the attendance status of an employee for a selected date.</p>
+
+    <p>
+        <a th:href="@{/dashboard}">Back to Dashboard</a>
+        |
+        <a th:href="@{/attendance}">View Attendance Records</a>
+    </p>
+
+    <hr>
+
+    <form th:action="@{/attendance}"
+          class="data-form" th:object="${attendance}"
+          method="post">
+        
+        <div th:if="${#fields.hasGlobalErrors()}">
+            <p th:each="error : ${#fields.globalErrors()}"
+               th:text="${error}">
+            </p>
+        </div>
+
+        <div>
+            <label for="employeeId">Select Employee:</label>
+            <select id="employeeId"
+                    th:field="*{employeeId}"
+                    required>
+                <option value="">-- Select Employee --</option>
+                <option th:each="employee : ${employees}"
+                        th:value="${employee.id}"
+                        th:text="${employee.employeeCode + ' - ' + employee.fullName}">
+                </option>
+            </select>
+
+            <p th:if="${#fields.hasErrors('employeeId')}"
+               th:errors="*{employeeId}">
+            </p>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="attendanceDate">Attendance Date:</label>
+            <input type="date"
+                   id="attendanceDate"
+                   th:field="*{attendanceDate}"
+                   required>
+
+            <p th:if="${#fields.hasErrors('attendanceDate')}"
+               th:errors="*{attendanceDate}">
+            </p>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="status">Attendance Status:</label>
+            <select id="status"
+                    th:field="*{status}"
+                    required>
+                <option value="">-- Select Status --</option>
+                <option th:each="status : ${statuses}"
+                        th:value="${status}"
+                        th:text="${status == T(com.elams.employeeleaveattendance.entity.AttendanceStatus).HALF_DAY ? 'Half Day' : #strings.capitalize(#strings.toLowerCase(status.name()))}">
+                </option>
+            </select>
+
+            <p th:if="${#fields.hasErrors('status')}"
+               th:errors="*{status}">
+            </p>
+        </div>
+
+        <br>
+
+        <button type="submit">Save Attendance</button>
+        <a th:href="@{/attendance}">Cancel</a>
+
+    </form>
+
+</main>
+</body>
+</html>

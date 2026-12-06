@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="shell">
+    <aside class="sidebar">
+        <a class="brand" th:href="@{/dashboard}">
+            <span class="brand-mark">E</span>
+            <span class="brand-copy"><strong>ELAMS</strong><small>People Operations</small></span>
+        </a>
+
+        <div class="sidebar-caption">WORKSPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+            <a class="nav-link" th:href="@{/dashboard}"><span class="nav-icon">⌂</span>Dashboard</a>
+
+            <div th:if="${isHrAdmin}">
+                <div class="sidebar-caption">HR MANAGEMENT</div>
+                <a class="nav-link" th:href="@{/employees}"><span class="nav-icon">♙</span>Employees</a>
+                <a class="nav-link" th:href="@{/attendance}"><span class="nav-icon">◷</span>Attendance</a>
+                <a class="nav-link" th:href="@{/leave-requests}"><span class="nav-icon">▤</span>Leave Requests</a>
+                <a class="nav-link" th:href="@{/leave-balances/new}"><span class="nav-icon">◫</span>Leave Balances</a>
+                <a class="nav-link" th:href="@{/leave-types}"><span class="nav-icon">▧</span>Leave Types</a>
+                <a class="nav-link" th:href="@{/payroll(year=${currentYear},month=${currentMonth})}"><span class="nav-icon">＄</span>Payroll Summary</a>
+                <a class="nav-link" th:href="@{/hr/reports}"><span class="nav-icon">▥</span>HR Reports</a>
+            </div>
+
+            <div th:unless="${isHrAdmin}">
+                <div class="sidebar-caption">MY WORK</div>
+                <a class="nav-link" th:href="@{/attendance/my}"><span class="nav-icon">◷</span>My Attendance</a>
+                <a class="nav-link" th:href="@{/leave-requests/new}"><span class="nav-icon">＋</span>Request Leave</a>
+                <a class="nav-link" th:href="@{/leave-requests/my}"><span class="nav-icon">▤</span>My Leave Requests</a>
+                <a class="nav-link" th:href="@{/leave-balances/my}"><span class="nav-icon">◫</span>My Leave Balance</a>
+            </div>
+        </nav>
+        <div class="sidebar-footer"><span class="online-dot"></span> System workspace</div>
+    </aside>
+
+    <header class="topbar">
+            <div class="topbar-context"><span class="eyebrow">EMPLOYEE MANAGEMENT</span><strong>Workspace</strong></div>
+            <div class="topbar-user">
+                <span class="avatar" th:text="${#strings.substring(currentUsername,0,1).toUpperCase()}">U</span>
+                <span class="user-name" th:text="${currentUsername}">User</span>
+                <form th:action="@{/logout}" method="post" class="logout-form">
+                    <button type="submit" class="button button-quiet">Sign out</button>
+                </form>
+            </div>
+    </header>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management | ELAMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/navigation :: shell}"></div>
+<main class="page-content">
+
+    <h1>Employee Management</h1>
+
+    <p>View, search and manage employee records.</p>
+
+    <p>
+        <a th:href="@{/dashboard}">Back to Dashboard</a>
+        |
+        <a th:href="@{/employees/new}">Add New Employee</a>
+    </p>
+
+    <hr>
+
+    <h2>Search Employees</h2>
+
+    <form th:action="@{/employees/search}" method="get">
+
+        <label for="name">Employee Name:</label>
+
+        <input type="text"
+               id="name"
+               name="name"
+               placeholder="Enter employee name">
+
+        <button type="submit">Search</button>
+
+        <a th:href="@{/employees}">Clear Search</a>
+
+    </form>
+
+    <h2>Employee Records</h2>
+
+    <p>
+        Total records:
+        <strong th:text="${#lists.size(employees)}">0</strong>
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Employee Code</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Joining Date</th>
+                <th>Monthly Salary</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="employee : ${employees}">
+
+                <td th:text="${employee.id}"></td>
+
+                <td th:text="${employee.employeeCode}"></td>
+
+                <td th:text="${employee.fullName}"></td>
+
+                <td th:text="${employee.email}"></td>
+
+                <td th:text="${employee.department}"></td>
+
+                <td th:text="${employee.joiningDate}"></td>
+
+                <td th:text="${employee.monthlySalary}"></td>
+
+                <td>
+                    <span th:if="${employee.active}">Active</span>
+                    <span th:unless="${employee.active}">Inactive</span>
+                </td>
+
+                <td>
+
+                    <a th:href="@{/employees/edit/{id}(id=${employee.id})}">
+                        Edit
+                    </a>
+
+                    <span th:if="${employee.active}">
+
+                        |
+
+                        <a th:href="@{/employees/{id}/account(id=${employee.id})}">
+                            Create Login Account
+                        </a>
+
+                        |
+
+                        <form th:action="@{/employees/deactivate/{id}(id=${employee.id})}"
+                              method="post"
+                              style="display:inline;">
+
+                            <button type="submit">Deactivate</button>
+
+                        </form>
+
+                    </span>
+
+                    <span th:unless="${employee.active}">
+                        Inactive employee
+                    </span>
+
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(employees)}">
+                <td colspan="9">No employees found.</td>
+            </tr>
+
+        </tbody>
+    </table>
+
+</main>
+</body>
+</html>

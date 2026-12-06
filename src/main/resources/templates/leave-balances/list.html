@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Balances | ELAMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/navigation :: shell}"></div>
+<main class="page-content">
+
+    <h1>Leave Balances</h1>
+
+    <h2 th:text="${employee.fullName}"></h2>
+    <p>
+        Employee Code:
+        <strong th:text="${employee.employeeCode}"></strong>
+    </p>
+
+    <p><a th:href="@{/dashboard}">Back to Dashboard</a></p>
+
+    <hr>
+
+    <form th:action="${isHrAdmin}
+            ? @{/leave-balances/employee/{id}(id=${employee.id})}
+            : @{/leave-balances/my}"
+          method="get">
+
+        <label for="year">Select Year:</label>
+        <input type="number" id="year" name="year"
+               th:value="${selectedYear}" min="2000" required>
+
+        <button type="submit">View</button>
+    </form>
+
+    <br>
+
+    <p th:if="${isHrAdmin}">
+        <a th:href="@{/leave-balances/new}">Allocate Leave Balance</a>
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Leave Type</th>
+                <th>Allocated Days</th>
+                <th>Used Days</th>
+                <th>Remaining Days</th>
+                <th th:if="${isHrAdmin}">Update Allocation</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="balance : ${leaveBalances}">
+                <td th:text="${balance.leaveType.name}"></td>
+                <td th:text="${balance.allocatedDays}"></td>
+                <td th:text="${balance.usedDays}"></td>
+                <td th:text="${balance.remainingDays}"></td>
+
+                <td th:if="${isHrAdmin}">
+                    <form th:action="@{/leave-balances/update/{id}(id=${balance.id})}"
+                          method="post">
+
+                        <label>Allocated Days:</label>
+                        <input type="number" name="allocatedDays"
+                               min="0" step="0.1"
+                               th:value="${balance.allocatedDays}" required>
+
+                        <input type="hidden" name="employeeId"
+                               th:value="${employee.id}">
+                        <input type="hidden" name="year"
+                               th:value="${selectedYear}">
+
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(leaveBalances)}">
+                <td th:colspan="${isHrAdmin ? 5 : 4}">
+                    No leave balances found for this year.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</main>
+</body>
+</html>

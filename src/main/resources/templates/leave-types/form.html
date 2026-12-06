@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Leave Type | ELAMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/navigation :: shell}"></div>
+<main class="page-content">
+
+    <h1>Create Leave Type</h1>
+
+    <p>
+        <a th:href="@{/leave-types}">Back to Leave Types</a>
+        |
+        <a th:href="@{/dashboard}">Dashboard</a>
+    </p>
+
+    <hr>
+
+    <form th:action="@{/leave-types}"
+          class="data-form" th:object="${leaveType}"
+          method="post">
+        <div class="alert alert-error form-global-errors" th:if="${#fields.hasGlobalErrors()}"><p th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p></div>
+
+        <div>
+            <label for="name">Leave Type Name:</label>
+            <input type="text"
+                   id="name"
+                   th:field="*{name}"
+                   maxlength="50"
+                   required>
+
+            <p th:if="${#fields.hasErrors('name')}"
+               th:errors="*{name}">
+            </p>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="description">Description:</label>
+            <textarea id="description"
+                      th:field="*{description}"
+                      maxlength="255"
+                      rows="4">
+            </textarea>
+
+            <p th:if="${#fields.hasErrors('description')}"
+               th:errors="*{description}">
+            </p>
+        </div>
+
+        <br>
+
+        <button type="submit">Create Leave Type</button>
+
+    </form>
+
+</main>
+</body>
+</html>

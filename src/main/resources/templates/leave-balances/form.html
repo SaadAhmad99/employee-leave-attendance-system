@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allocate Leave Balance | ELAMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/navigation :: shell}"></div>
+<main class="page-content">
+
+    <h1>Allocate Leave Balance</h1>
+    <p>Assign a leave allowance to an employee for a selected year.</p>
+
+    <p><a th:href="@{/dashboard}">Back to Dashboard</a></p>
+
+    <hr>
+
+    <form th:action="@{/leave-balances}"
+          class="data-form" th:object="${leaveBalance}" method="post">
+        
+        <div th:if="${#fields.hasGlobalErrors()}">
+            <p th:each="error : ${#fields.globalErrors()}"
+               th:text="${error}"></p>
+        </div>
+
+        <div>
+            <label for="employeeId">Select Employee:</label>
+            <select id="employeeId" th:field="*{employeeId}" required>
+                <option value="">-- Select Employee --</option>
+                <option th:each="employee : ${employees}"
+                        th:value="${employee.id}"
+                        th:text="${employee.employeeCode + ' - ' + employee.fullName}">
+                </option>
+            </select>
+            <p th:if="${#fields.hasErrors('employeeId')}"
+               th:errors="*{employeeId}"></p>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="leaveTypeId">Leave Type:</label>
+            <select id="leaveTypeId" th:field="*{leaveTypeId}" required>
+                <option value="">-- Select Leave Type --</option>
+                <option th:each="type : ${leaveTypes}"
+                        th:value="${type.id}"
+                        th:text="${type.name}">
+                </option>
+            </select>
+            <p th:if="${#fields.hasErrors('leaveTypeId')}"
+               th:errors="*{leaveTypeId}"></p>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="year">Year:</label>
+            <input type="number" id="year" th:field="*{year}"
+                   min="2000" required>
+            <p th:if="${#fields.hasErrors('year')}"
+               th:errors="*{year}"></p>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="allocatedDays">Allocated Days:</label>
+            <input type="number" id="allocatedDays"
+                   th:field="*{allocatedDays}"
+                   min="0" step="0.1" required>
+            <p th:if="${#fields.hasErrors('allocatedDays')}"
+               th:errors="*{allocatedDays}"></p>
+        </div>
+
+        <br>
+
+        <button type="submit">Save Leave Balance</button>
+        <a th:href="@{/dashboard}">Cancel</a>
+
+    </form>
+
+</main>
+</body>
+</html>

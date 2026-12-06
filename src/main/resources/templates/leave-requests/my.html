@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Leave Requests | ELAMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/navigation :: shell}"></div>
+<main class="page-content">
+
+    <h1>My Leave Requests</h1>
+
+    <p><a th:href="@{/dashboard}">Back to Dashboard</a></p>
+
+    <hr>
+
+    <h2>Employee Information</h2>
+
+    <p>
+        Name:
+        <strong th:text="${employee.fullName}"></strong>
+    </p>
+
+    <p>
+        Employee Code:
+        <strong th:text="${employee.employeeCode}"></strong>
+    </p>
+
+    <p>
+        <a th:href="@{/leave-requests/new}">Submit New Leave Request</a>
+    </p>
+
+    <hr>
+
+    <h2>My Request History</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Request ID</th>
+                <th>Leave Type</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Total Days</th>
+                <th>Reason</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="request : ${leaveRequests}">
+                <td th:text="${request.id}"></td>
+                <td th:text="${request.leaveType.name}"></td>
+                <td th:text="${request.startDate}"></td>
+                <td th:text="${request.endDate}"></td>
+                <td th:text="${request.totalDays}"></td>
+                <td th:text="${request.reason}"></td>
+                <td th:text="${request.status}"></td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(leaveRequests)}">
+                <td colspan="7">You have not submitted any leave requests.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</main>
+</body>
+</html>

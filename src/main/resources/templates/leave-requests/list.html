@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Request Review | ELAMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/navigation :: shell}"></div>
+<main class="page-content">
+
+    <h1>Leave Request Management</h1>
+    <p>Review employee leave requests and approve or reject pending requests.</p>
+
+    <p><a th:href="@{/dashboard}">Back to Dashboard</a></p>
+
+    <hr>
+
+    <h2>Leave Requests Awaiting Review</h2>
+
+    <p>
+        Total requests:
+        <strong th:text="${#lists.size(leaveRequests)}">0</strong>
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Employee Code</th>
+                <th>Employee Name</th>
+                <th>Leave Type</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Total Days</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="request : ${leaveRequests}">
+                <td th:text="${request.id}"></td>
+                <td th:text="${request.employee.employeeCode}"></td>
+                <td th:text="${request.employee.fullName}"></td>
+                <td th:text="${request.leaveType.name}"></td>
+                <td th:text="${request.startDate}"></td>
+                <td th:text="${request.endDate}"></td>
+                <td th:text="${request.totalDays}"></td>
+                <td th:text="${request.reason}"></td>
+                <td th:text="${request.status}"></td>
+                <td>
+                    <div th:if="${request.status.name() == 'PENDING'}">
+                        <form th:action="@{/leave-requests/approve/{id}(id=${request.id})}"
+                              method="post">
+                            <button type="submit">Approve</button>
+                        </form>
+
+                        <form th:action="@{/leave-requests/reject/{id}(id=${request.id})}"
+                              method="post">
+                            <button type="submit">Reject</button>
+                        </form>
+                    </div>
+                    <span th:unless="${request.status.name() == 'PENDING'}">
+                        Reviewed
+                    </span>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(leaveRequests)}">
+                <td colspan="10">No leave requests found.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</main>
+</body>
+</html>

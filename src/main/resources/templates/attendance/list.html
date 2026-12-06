@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management | ELAMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/navigation :: shell}"></div>
+<main class="page-content">
+
+    <h1>Attendance Management</h1>
+    <p>View attendance records and update employee attendance statuses.</p>
+
+    <p>
+        <a th:href="@{/dashboard}">Back to Dashboard</a>
+        |
+        <a th:href="@{/attendance/new}">Record New Attendance</a>
+    </p>
+
+    <hr>
+
+    <h2>Filter Attendance by Date</h2>
+
+    <form th:action="@{/attendance}" method="get">
+        <label for="date">Select Date:</label>
+        <input type="date"
+               id="date"
+               name="date"
+               th:value="${selectedDate}">
+
+        <button type="submit">Search</button>
+        <a th:href="@{/attendance}">Today</a>
+    </form>
+
+    <h2>Attendance Records</h2>
+
+    <p>
+        Selected date:
+        <strong th:text="${selectedDate}"></strong>
+    </p>
+
+    <p>
+        Total records:
+        <strong th:text="${#lists.size(attendanceRecords)}">0</strong>
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Record ID</th>
+                <th>Employee Code</th>
+                <th>Employee Name</th>
+                <th>Attendance Date</th>
+                <th>Current Status</th>
+                <th>Update Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="record : ${attendanceRecords}">
+                <td th:text="${record.id}"></td>
+                <td th:text="${record.employee.employeeCode}"></td>
+                <td th:text="${record.employee.fullName}"></td>
+                <td th:text="${record.attendanceDate}"></td>
+                <td th:text="${record.status == T(com.elams.employeeleaveattendance.entity.AttendanceStatus).HALF_DAY ? 'Half Day' : #strings.capitalize(#strings.toLowerCase(record.status.name()))}"></td>
+
+                <td>
+                    <form th:action="@{/attendance/update/{id}(id=${record.id})}"
+                          method="post">
+
+                        <input type="hidden"
+                               name="date"
+                               th:value="${selectedDate}">
+
+                        <select name="status" required>
+                            <option value="PRESENT"
+                                    th:selected="${record.status.name() == 'PRESENT'}">
+                                Present
+                            </option>
+                            <option value="ABSENT"
+                                    th:selected="${record.status.name() == 'ABSENT'}">
+                                Absent
+                            </option>
+                            <option value="LATE"
+                                    th:selected="${record.status.name() == 'LATE'}">
+                                Late
+                            </option>
+                            <option value="HALF_DAY"
+                                    th:selected="${record.status.name() == 'HALF_DAY'}">
+                                Half Day
+                            </option>
+                        </select>
+
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(attendanceRecords)}">
+                <td colspan="6">No attendance records found for this date.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</main>
+</body>
+</html>

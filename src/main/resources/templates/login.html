@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b35">
+    <title>Sign in | ELAMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login-page">
+    <main class="login-layout">
+        <section class="login-brand-panel">
+            <div class="login-brand"><span class="brand-mark brand-mark-large">E</span><span><strong>ELAMS</strong><small>People Operations Platform</small></span></div>
+            <div class="login-promo">
+                <span class="eyebrow eyebrow-light">EMPLOYEE MANAGEMENT, SIMPLIFIED</span>
+                <h1>One workspace.<br>Every workday.</h1>
+                <p>Manage employee records, attendance, leave workflows and payroll summaries through one organized HR workspace.</p>
+                <div class="login-feature-list"><span>✓ Employee records</span><span>✓ Attendance and leave tracking</span><span>✓ HR reporting</span></div>
+            </div>
+            <div class="login-brand-footer">Employee Leave &amp; Attendance Management System</div>
+        </section>
+
+        <section class="login-form-panel">
+            <div class="login-form-card">
+                <span class="eyebrow">WELCOME BACK</span>
+                <h2>Sign in to your account</h2>
+                <p class="muted">Enter your credentials to access your workspace.</p>
+
+                <div class="alert alert-error" th:if="${param.error}">The username or password is incorrect. Please try again.</div>
+                <div class="alert alert-success" th:if="${param.logout}">You have been signed out successfully.</div>
+
+                <form th:action="@{/login}" method="post" class="login-form">
+                    <div class="form-field">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" autocomplete="username" placeholder="Enter your username" required autofocus>
+                    </div>
+                    <div class="form-field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="button button-primary button-wide">Sign in to ELAMS <span aria-hidden="true">→</span></button>
+                </form>
+                <p class="login-security-note"><span class="lock-symbol">▣</span> Secure access for authorized employees only</p>
+            </div>
+            <div class="login-copyright">© ELAMS · Employee Leave &amp; Attendance Management</div>
+        </section>
+    </main>
+</body>
+</html>

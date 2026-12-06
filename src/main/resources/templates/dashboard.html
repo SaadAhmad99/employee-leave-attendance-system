@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ELAMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/navigation :: shell}"></div>
+<main class="page-content">
+<section class="welcome-banner">
+    <div><span class="eyebrow eyebrow-light" th:text="${isHrAdmin ? 'HR ADMINISTRATOR' : 'EMPLOYEE SELF-SERVICE'}">WORKSPACE</span>
+        <h1 th:text="${isHrAdmin ? 'Your HR overview' : 'Your employee workspace'}">Dashboard</h1>
+        <p>Welcome back, <strong th:text="${username}">User</strong>. Manage your work activities from one place.</p>
+    </div>
+    <div class="welcome-decoration"><span>ELAMS</span><small>PEOPLE OPERATIONS</small></div>
+</section>
+
+<section class="section-heading"><div><span class="eyebrow">QUICK ACCESS</span><h2 th:text="${isHrAdmin ? 'HR management' : 'Your workspace'}">Workspace</h2><p class="muted" th:text="${isHrAdmin ? 'Access the tools used to manage your workforce.' : 'Access your attendance, leave requests and balances.'}">Choose an area to continue.</p></div></section>
+
+<div class="dashboard-grid" th:if="${isHrAdmin}">
+    <a class="dashboard-card" th:href="@{/employees}"><span class="card-icon icon-blue">♙</span><span class="card-label">PEOPLE</span><strong>Employee Records</strong><small>View, add and manage employee information</small><span class="card-arrow">→</span></a>
+    <a class="dashboard-card" th:href="@{/attendance}"><span class="card-icon icon-violet">◷</span><span class="card-label">TIME &amp; ATTENDANCE</span><strong>Attendance Management</strong><small>Record and review daily attendance</small><span class="card-arrow">→</span></a>
+    <a class="dashboard-card" th:href="@{/leave-requests}"><span class="card-icon icon-amber">▤</span><span class="card-label">LEAVE WORKFLOW</span><strong>Leave Requests</strong><small>Review and process employee requests</small><span class="card-arrow">→</span></a>
+    <a class="dashboard-card" th:href="@{/leave-balances/new}"><span class="card-icon icon-green">◫</span><span class="card-label">LEAVE ADMINISTRATION</span><strong>Leave Balances</strong><small>Allocate and update annual entitlements</small><span class="card-arrow">→</span></a>
+    <a class="dashboard-card" th:href="@{/leave-types}"><span class="card-icon icon-cyan">▧</span><span class="card-label">CONFIGURATION</span><strong>Leave Types</strong><small>Manage available leave categories</small><span class="card-arrow">→</span></a>
+    <a class="dashboard-card" th:href="@{/payroll(year=${currentYear},month=${currentMonth})}"><span class="card-icon icon-rose">＄</span><span class="card-label">PAYROLL</span><strong>Payroll Summary</strong><small>Review monthly salary summaries</small><span class="card-arrow">→</span></a>
+    <a class="dashboard-card" th:href="@{/hr/reports}"><span class="card-icon icon-slate">▥</span><span class="card-label">INSIGHTS</span><strong>HR Reports</strong><small>Review workforce and operational reports</small><span class="card-arrow">→</span></a>
+</div>
+
+<div class="dashboard-grid employee-dashboard-grid" th:unless="${isHrAdmin}">
+    <a class="dashboard-card" th:href="@{/attendance/my}"><span class="card-icon icon-violet">◷</span><span class="card-label">TIME &amp; ATTENDANCE</span><strong>My Attendance</strong><small>View your attendance history</small><span class="card-arrow">→</span></a>
+    <a class="dashboard-card" th:href="@{/leave-requests/new}"><span class="card-icon icon-amber">＋</span><span class="card-label">LEAVE WORKFLOW</span><strong>Request Leave</strong><small>Submit a new leave request</small><span class="card-arrow">→</span></a>
+    <a class="dashboard-card" th:href="@{/leave-requests/my}"><span class="card-icon icon-blue">▤</span><span class="card-label">MY REQUESTS</span><strong>Track Leave Requests</strong><small>Check the status of your requests</small><span class="card-arrow">→</span></a>
+    <a class="dashboard-card" th:href="@{/leave-balances/my}"><span class="card-icon icon-green">◫</span><span class="card-label">ENTITLEMENTS</span><strong>My Leave Balance</strong><small>View your allocated and remaining days</small><span class="card-arrow">→</span></a>
+</div>
+</main>
+</body>
+</html>

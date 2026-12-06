@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Employee Account | ELAMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/navigation :: shell}"></div>
+<main class="page-content">
+
+    <h1>Create Employee Login Account</h1>
+
+    <p>Create login credentials for this employee.</p>
+
+    <a th:href="@{/employees}">Back to Employees</a>
+
+    <hr>
+
+    <h2>Employee Details</h2>
+
+    <p>
+        <strong>Name:</strong>
+        <span th:text="${employee.fullName}"></span>
+    </p>
+
+    <p>
+        <strong>Employee Code:</strong>
+        <span th:text="${employee.employeeCode}"></span>
+    </p>
+
+    <p>
+        <strong>Department:</strong>
+        <span th:text="${employee.department}"></span>
+    </p>
+
+    <h2>Account Information</h2>
+
+    <form th:action="@{/employees/{id}/account(id=${employee.id})}"
+          class="data-form" th:object="${account}"
+          method="post">
+        
+        <div th:if="${#fields.hasGlobalErrors()}">
+            <p th:each="error : ${#fields.globalErrors()}"
+               th:text="${error}"
+               class="error"></p>
+        </div>
+
+        <div>
+            <label for="username">Username:</label>
+
+            <input type="text"
+                   id="username"
+                   th:field="*{username}"
+                   minlength="4"
+                   maxlength="100"
+                   autocomplete="username"
+                   required>
+
+            <p th:if="${#fields.hasErrors('username')}"
+               th:errors="*{username}"
+               class="error"></p>
+        </div>
+
+        <div>
+            <label for="password">Password:</label>
+
+            <input type="password"
+                   id="password"
+                   th:field="*{password}"
+                   minlength="8"
+                   maxlength="100"
+                   autocomplete="new-password"
+                   required>
+
+            <p th:if="${#fields.hasErrors('password')}"
+               th:errors="*{password}"
+               class="error"></p>
+        </div>
+
+        <button type="submit">Create Employee Account</button>
+
+        <a th:href="@{/employees}">Cancel</a>
+
+    </form>
+
+</main>
+</body>
+</html>

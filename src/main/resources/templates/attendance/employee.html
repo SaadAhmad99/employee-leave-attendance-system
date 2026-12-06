@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Attendance | ELAMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/navigation :: shell}"></div>
+<main class="page-content">
+
+    <h1>My Attendance Records</h1>
+    <p>View your personal attendance history.</p>
+
+    <p>
+        <a th:href="@{/dashboard}">Back to Dashboard</a>
+    </p>
+
+    <hr>
+
+    <h2>Employee Information</h2>
+
+    <p>
+        Employee Name:
+        <strong th:text="${employee.fullName}"></strong>
+    </p>
+
+    <p>
+        Employee Code:
+        <strong th:text="${employee.employeeCode}"></strong>
+    </p>
+
+    <p>
+        Department:
+        <strong th:text="${employee.department}"></strong>
+    </p>
+
+    <h2>Attendance History</h2>
+
+    <p>
+        Total records:
+        <strong th:text="${#lists.size(attendanceRecords)}">0</strong>
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Record ID</th>
+                <th>Attendance Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="record : ${attendanceRecords}">
+                <td th:text="${record.id}"></td>
+                <td th:text="${record.attendanceDate}"></td>
+                <td th:text="${record.status == T(com.elams.employeeleaveattendance.entity.AttendanceStatus).HALF_DAY ? 'Half Day' : #strings.capitalize(#strings.toLowerCase(record.status.name()))}"></td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(attendanceRecords)}">
+                <td colspan="3">No attendance records are available.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</main>
+</body>
+</html>

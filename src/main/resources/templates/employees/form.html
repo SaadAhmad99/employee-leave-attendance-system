@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Form | ELAMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/navigation :: shell}"></div>
+<main class="page-content">
+
+    <h1 th:text="${employeeId == null ? 'Register New Employee' : 'Update Employee'}">
+        Employee Form
+    </h1>
+
+    <p>
+        Enter the employee information below.
+    </p>
+
+    <a th:href="@{/employees}">Back to Employees</a>
+
+    <form th:action="${employeeId == null}
+          ? @{/employees}
+          : @{/employees/update/{id}(id=${employeeId})}"
+          class="data-form" th:object="${employee}"
+          method="post">
+        
+        <!-- General validation errors -->
+        <div th:if="${#fields.hasGlobalErrors()}">
+            <p th:each="error : ${#fields.globalErrors()}"
+               th:text="${error}"
+               class="error">
+            </p>
+        </div>
+
+        <!-- Employee Code -->
+        <div>
+            <label for="employeeCode">Employee Code:</label>
+            <input type="text"
+                   id="employeeCode"
+                   th:field="*{employeeCode}"
+                   maxlength="30"
+                   required>
+
+            <p th:if="${#fields.hasErrors('employeeCode')}"
+               th:errors="*{employeeCode}"
+               class="error"></p>
+        </div>
+
+        <!-- Full Name -->
+        <div>
+            <label for="fullName">Full Name:</label>
+            <input type="text"
+                   id="fullName"
+                   th:field="*{fullName}"
+                   maxlength="100"
+                   required>
+
+            <p th:if="${#fields.hasErrors('fullName')}"
+               th:errors="*{fullName}"
+               class="error"></p>
+        </div>
+
+        <!-- Email -->
+        <div>
+            <label for="email">Email Address:</label>
+            <input type="email"
+                   id="email"
+                   th:field="*{email}"
+                   maxlength="150"
+                   required>
+
+            <p th:if="${#fields.hasErrors('email')}"
+               th:errors="*{email}"
+               class="error"></p>
+        </div>
+
+        <!-- Department -->
+        <div>
+            <label for="department">Department:</label>
+            <input type="text"
+                   id="department"
+                   th:field="*{department}"
+                   maxlength="100"
+                   required>
+
+            <p th:if="${#fields.hasErrors('department')}"
+               th:errors="*{department}"
+               class="error"></p>
+        </div>
+
+        <!-- Joining Date -->
+        <div>
+            <label for="joiningDate">Joining Date:</label>
+            <input type="date"
+                   id="joiningDate"
+                   th:field="*{joiningDate}"
+                   required>
+
+            <p th:if="${#fields.hasErrors('joiningDate')}"
+               th:errors="*{joiningDate}"
+               class="error"></p>
+        </div>
+
+        <!-- Monthly Salary -->
+        <div>
+            <label for="monthlySalary">Monthly Salary:</label>
+            <input type="number"
+                   id="monthlySalary"
+                   th:field="*{monthlySalary}"
+                   min="0"
+                   step="0.01"
+                   required>
+
+            <p th:if="${#fields.hasErrors('monthlySalary')}"
+               th:errors="*{monthlySalary}"
+               class="error"></p>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit"
+                th:text="${employeeId == null ? 'Save Employee' : 'Update Employee'}">
+            Save Employee
+        </button>
+
+        <a th:href="@{/employees}">Cancel</a>
+
+    </form>
+
+</main>
+</body>
+</html>

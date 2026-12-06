@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Types | ELAMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/navigation :: shell}"></div>
+<main class="page-content">
+
+    <h1>Leave Types</h1>
+    <p>View the leave categories available in the system.</p>
+
+    <p>
+        <a th:href="@{/dashboard}">Back to Dashboard</a>
+        |
+        <a th:href="@{/leave-types/new}">Create New Leave Type</a>
+    </p>
+
+    <hr>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="leaveType : ${leaveTypes}">
+                <td th:text="${leaveType.id}"></td>
+                <td th:text="${leaveType.name}"></td>
+                <td th:text="${leaveType.description}"></td>
+                <td th:text="${leaveType.active ? 'Active' : 'Inactive'}"></td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(leaveTypes)}">
+                <td colspan="4">No leave types have been created yet.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</main>
+</body>
+</html>

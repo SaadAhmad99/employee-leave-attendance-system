@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Leave Request | ELAMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/navigation :: shell}"></div>
+<main class="page-content">
+
+    <h1>Submit Leave Request</h1>
+    <p>Complete the form below to request leave.</p>
+
+    <p><a th:href="@{/dashboard}">Back to Dashboard</a></p>
+
+    <hr>
+
+    <form th:action="@{/leave-requests}"
+          class="data-form" th:object="${leaveRequest}" method="post">
+        
+        <div th:if="${#fields.hasGlobalErrors()}">
+            <p th:each="error : ${#fields.globalErrors()}"
+               th:text="${error}"></p>
+        </div>
+
+        <div>
+            <label for="leaveTypeId">Leave Type:</label>
+            <select id="leaveTypeId" th:field="*{leaveTypeId}" required>
+                <option value="">-- Select Leave Type --</option>
+                <option th:each="type : ${leaveTypes}"
+                        th:value="${type.id}"
+                        th:text="${type.name}">
+                </option>
+            </select>
+            <p th:if="${#fields.hasErrors('leaveTypeId')}"
+               th:errors="*{leaveTypeId}"></p>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="startDate">Start Date:</label>
+            <input type="date" id="startDate"
+                   th:field="*{startDate}" required>
+            <p th:if="${#fields.hasErrors('startDate')}"
+               th:errors="*{startDate}"></p>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="endDate">End Date:</label>
+            <input type="date" id="endDate"
+                   th:field="*{endDate}" required>
+            <p th:if="${#fields.hasErrors('endDate')}"
+               th:errors="*{endDate}"></p>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="reason">Reason for Leave:</label>
+            <textarea id="reason" th:field="*{reason}"
+                      rows="5" maxlength="500" required></textarea>
+            <p th:if="${#fields.hasErrors('reason')}"
+               th:errors="*{reason}"></p>
+        </div>
+
+        <br>
+
+        <button type="submit">Submit Request</button>
+        <a th:href="@{/leave-requests/my}">Cancel</a>
+
+    </form>
+
+</main>
+</body>
+</html>
