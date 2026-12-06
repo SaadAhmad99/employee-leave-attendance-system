@@ -50,3 +50,6 @@ build/
 
 # Previous local project backup
 _backup_before_styling/
+
+# Private database backups
+database/backups/
