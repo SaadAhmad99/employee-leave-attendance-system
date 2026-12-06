@@ -28,58 +28,80 @@ public class UserAccountService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    @Transactional
-    public User createEmployeeAccount(
-            Long employeeId,
-            String username,
-            String password) {
+    
+        @Transactional
+        public User createEmployeeAccount(
+                Long employeeId,
+                String username,
+                String password) {
 
-        // Validate username
-        if (username == null || username.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Username is required.");
+            validateCredentials(username, password);
+
+            String normalizedUsername = username.trim();
+
+            Employee employee = getEligibleEmployee(employeeId);
+
+            validateAccountAvailability(employeeId, normalizedUsername);
+
+            User user = buildEmployeeAccount(
+                    employee, normalizedUsername, password);
+
+            return userRepository.save(user);
         }
 
-        String normalizedUsername = username.trim();
+        private void validateCredentials(String username, String password) {
 
-        // Validate password
-        if (password == null || password.length() < 8) {
-            throw new IllegalArgumentException(
-                    "Password must contain at least 8 characters.");
+            if (username == null || username.isBlank()) {
+                throw new IllegalArgumentException(
+                        "Username is required.");
+            }
+
+            if (password == null || password.length() < 8) {
+                throw new IllegalArgumentException(
+                        "Password must contain at least 8 characters.");
+            }
         }
 
-        // Find employee
-        Employee employee = employeeRepository.findById(employeeId)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Employee not found."));
+        private Employee getEligibleEmployee(Long employeeId) {
 
-        // Do not create accounts for inactive employees
-        if (!Boolean.TRUE.equals(employee.getActive())) {
-            throw new IllegalArgumentException(
-                    "Cannot create an account for an inactive employee.");
+            Employee employee = employeeRepository.findById(employeeId)
+                    .orElseThrow(() -> new IllegalArgumentException(
+                            "Employee not found."));
+
+            if (!Boolean.TRUE.equals(employee.getActive())) {
+                throw new IllegalArgumentException(
+                        "Cannot create an account for an inactive employee.");
+            }
+
+            return employee;
         }
 
-        // Check whether employee already has an account
-        if (userRepository.findByEmployee_Id(employeeId).isPresent()) {
-            throw new IllegalArgumentException(
-                    "This employee already has a login account.");
+        private void validateAccountAvailability(
+                Long employeeId, String username) {
+
+            if (userRepository.findByEmployee_Id(employeeId).isPresent()) {
+                throw new IllegalArgumentException(
+                        "This employee already has a login account.");
+            }
+
+            if (userRepository.existsByUsername(username)) {
+                throw new IllegalArgumentException(
+                        "This username is already taken.");
+            }
         }
 
-        // Check username uniqueness after trimming
-        if (userRepository.existsByUsername(normalizedUsername)) {
-            throw new IllegalArgumentException(
-                    "This username is already taken.");
+        private User buildEmployeeAccount(
+                Employee employee, String username, String password) {
+
+            User user = new User();
+
+            user.setUsername(username);
+            user.setPasswordHash(passwordEncoder.encode(password));
+            user.setRole(Role.EMPLOYEE);
+            user.setEnabled(true);
+            user.setEmployee(employee);
+
+            return user;
         }
 
-        // Create employee user account
-        User user = new User();
-
-        user.setUsername(normalizedUsername);
-        user.setPasswordHash(passwordEncoder.encode(password));
-        user.setRole(Role.EMPLOYEE);
-        user.setEnabled(true);
-        user.setEmployee(employee);
-
-        return userRepository.save(user);
-    }
 }

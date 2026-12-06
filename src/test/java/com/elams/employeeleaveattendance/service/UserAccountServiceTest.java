@@ -68,4 +68,57 @@ class UserAccountServiceTest {
                 () -> userAccountService.createEmployeeAccount(3L, "employee.one", "password123"));
         verify(userRepository, never()).save(any());
     }
+
+@Test
+void rejectsBlankUsername() {
+    assertThrows(IllegalArgumentException.class,
+            () -> userAccountService.createEmployeeAccount(
+                    3L, " ", "password123"));
+
+    verifyNoInteractions(employeeRepository,
+            userRepository, passwordEncoder);
+}
+
+@Test
+void rejectsMissingEmployee() {
+    when(employeeRepository.findById(3L))
+            .thenReturn(Optional.empty());
+
+    assertThrows(IllegalArgumentException.class,
+            () -> userAccountService.createEmployeeAccount(
+                    3L, "employee.one", "password123"));
+
+    verifyNoInteractions(userRepository, passwordEncoder);
+}
+
+@Test
+void rejectsInactiveEmployee() {
+    employee.setActive(false);
+
+    when(employeeRepository.findById(3L))
+            .thenReturn(Optional.of(employee));
+
+    assertThrows(IllegalArgumentException.class,
+            () -> userAccountService.createEmployeeAccount(
+                    3L, "employee.one", "password123"));
+
+    verifyNoInteractions(userRepository, passwordEncoder);
+}
+
+@Test
+void rejectsEmployeeWithExistingAccount() {
+    when(employeeRepository.findById(3L))
+            .thenReturn(Optional.of(employee));
+
+    when(userRepository.findByEmployee_Id(3L))
+            .thenReturn(Optional.of(new User()));
+
+    assertThrows(IllegalArgumentException.class,
+            () -> userAccountService.createEmployeeAccount(
+                    3L, "employee.one", "password123"));
+
+    verify(userRepository, never()).save(any(User.class));
+    verifyNoInteractions(passwordEncoder);
+}
+
 }
