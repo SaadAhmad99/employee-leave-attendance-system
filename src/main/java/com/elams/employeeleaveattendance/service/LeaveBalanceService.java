@@ -1,6 +1,7 @@
 
 package com.elams.employeeleaveattendance.service;
 
+import com.elams.employeeleaveattendance.constants.LeaveBalanceRules;
 import com.elams.employeeleaveattendance.entity.Employee;
 import com.elams.employeeleaveattendance.entity.LeaveBalance;
 import com.elams.employeeleaveattendance.entity.LeaveType;
@@ -129,7 +130,9 @@ public class LeaveBalanceService {
     // Validate leave year
     private void validateYear(Integer year) {
 
-        if (year == null || year < 2000) {
+        if (year == null
+                || year < LeaveBalanceRules.MIN_LEAVE_YEAR) {
+
             throw new IllegalArgumentException(
                     "Invalid leave year.");
         }
@@ -145,10 +148,17 @@ public class LeaveBalanceService {
                     "Allocated days cannot be negative or empty.");
         }
 
-        if (allocatedDays.scale() > 1
-                || allocatedDays.precision() - allocatedDays.scale() > 4) {
+        if (allocatedDays.scale()
+                > LeaveBalanceRules.MAX_DECIMAL_PLACES
+                || allocatedDays.precision() - allocatedDays.scale()
+                > LeaveBalanceRules.MAX_INTEGER_DIGITS) {
+
             throw new IllegalArgumentException(
-                    "Allocated days must have at most 4 integer digits and 1 decimal place.");
+                    "Allocated days must have at most "
+                            + LeaveBalanceRules.MAX_INTEGER_DIGITS
+                            + " integer digits and "
+                            + LeaveBalanceRules.MAX_DECIMAL_PLACES
+                            + " decimal place.");
         }
     }
 }

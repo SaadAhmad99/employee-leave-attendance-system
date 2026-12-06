@@ -1,6 +1,8 @@
 
 package com.elams.employeeleaveattendance.dto;
 
+import com.elams.employeeleaveattendance.constants.LeaveBalanceRules;
+
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Min;
@@ -17,13 +19,25 @@ public class LeaveBalanceDTO {
     private Long leaveTypeId;
 
     @NotNull(message = "Year is required.")
-    @Min(value = 2000, message = "Year must be 2000 or later.")
+    @Min(
+            value = LeaveBalanceRules.MIN_LEAVE_YEAR,
+            message = "Year must be "
+                    + LeaveBalanceRules.MIN_LEAVE_YEAR
+                    + " or later.")
     private Integer year;
 
     @NotNull(message = "Allocated days are required.")
-    @DecimalMin(value = "0.0", message = "Allocated days cannot be negative.")
-    @Digits(integer = 4, fraction = 1,
-            message = "Allocated days can have at most 4 integer digits and 1 decimal place.")
+    @DecimalMin(
+            value = "0.0",
+            message = "Allocated days cannot be negative.")
+    @Digits(
+            integer = LeaveBalanceRules.MAX_INTEGER_DIGITS,
+            fraction = LeaveBalanceRules.MAX_DECIMAL_PLACES,
+            message = "Allocated days can have at most "
+                    + LeaveBalanceRules.MAX_INTEGER_DIGITS
+                    + " integer digits and "
+                    + LeaveBalanceRules.MAX_DECIMAL_PLACES
+                    + " decimal place.")
     private BigDecimal allocatedDays;
 
     public LeaveBalanceDTO() {
