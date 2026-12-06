@@ -60,8 +60,8 @@ public class AttendanceController {
     public String showAttendanceForm(Model model) {
 
         model.addAttribute("attendance", new AttendanceDTO());
-        model.addAttribute("employees", employeeService.getActiveEmployees());
-        model.addAttribute("statuses", AttendanceStatus.values());
+
+        populateAttendanceForm(model);
 
         return "attendance/form";
     }
@@ -74,13 +74,14 @@ public class AttendanceController {
             Model model) {
 
         if (result.hasErrors()) {
-            model.addAttribute("employees", employeeService.getActiveEmployees());
-            model.addAttribute("statuses", AttendanceStatus.values());
+
+            populateAttendanceForm(model);
 
             return "attendance/form";
         }
 
         try {
+
             attendanceService.recordAttendance(
                     attendanceDTO.getEmployeeId(),
                     attendanceDTO.getAttendanceDate(),
@@ -92,11 +93,19 @@ public class AttendanceController {
 
             result.reject("attendance.error", exception.getMessage());
 
-            model.addAttribute("employees", employeeService.getActiveEmployees());
-            model.addAttribute("statuses", AttendanceStatus.values());
+            populateAttendanceForm(model);
 
             return "attendance/form";
         }
+    }
+
+    private void populateAttendanceForm(Model model) {
+
+        model.addAttribute("employees",
+                employeeService.getActiveEmployees());
+
+        model.addAttribute("statuses",
+                AttendanceStatus.values());
     }
 
     // Update an existing attendance record
@@ -122,7 +131,8 @@ public class AttendanceController {
             Authentication authentication,
             Model model) {
 
-        Employee employee = currentUserService.getCurrentEmployee(authentication);
+        Employee employee =
+                currentUserService.getCurrentEmployee(authentication);
 
         model.addAttribute("employee", employee);
 

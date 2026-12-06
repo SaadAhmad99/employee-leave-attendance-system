@@ -28,10 +28,25 @@ public class AttendanceService {
         this.employeeRepository = employeeRepository;
     }
 
-    // Record attendance
     @Transactional
     public Attendance recordAttendance(
             Long employeeId,
+            LocalDate attendanceDate,
+            AttendanceStatus status) {
+
+        validateAttendanceInput(attendanceDate, status);
+
+        Employee employee = getActiveEmployee(employeeId);
+
+        validateDuplicateAttendance(employee, attendanceDate);
+
+        Attendance attendance = buildAttendance(
+                employee, attendanceDate, status);
+
+        return attendanceRepository.save(attendance);
+    }
+
+    private void validateAttendanceInput(
             LocalDate attendanceDate,
             AttendanceStatus status) {
 
@@ -49,6 +64,9 @@ public class AttendanceService {
             throw new IllegalArgumentException(
                     "Attendance status is required.");
         }
+    }
+
+    private Employee getActiveEmployee(Long employeeId) {
 
         Employee employee = employeeRepository.findById(employeeId)
                 .orElseThrow(() -> new IllegalArgumentException(
@@ -59,12 +77,25 @@ public class AttendanceService {
                     "Cannot record attendance for an inactive employee.");
         }
 
+        return employee;
+    }
+
+    private void validateDuplicateAttendance(
+            Employee employee,
+            LocalDate attendanceDate) {
+
         if (attendanceRepository.existsByEmployeeAndAttendanceDate(
                 employee, attendanceDate)) {
 
             throw new IllegalArgumentException(
                     "Attendance already exists for this employee on this date.");
         }
+    }
+
+    private Attendance buildAttendance(
+            Employee employee,
+            LocalDate attendanceDate,
+            AttendanceStatus status) {
 
         Attendance attendance = new Attendance();
 
@@ -72,7 +103,7 @@ public class AttendanceService {
         attendance.setAttendanceDate(attendanceDate);
         attendance.setStatus(status);
 
-        return attendanceRepository.save(attendance);
+        return attendance;
     }
 
     // Update existing attendance
