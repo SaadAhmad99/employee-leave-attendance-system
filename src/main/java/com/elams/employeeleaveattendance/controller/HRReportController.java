@@ -1,10 +1,7 @@
 
 package com.elams.employeeleaveattendance.controller;
 
-import com.elams.employeeleaveattendance.service.EmployeeService;
-import com.elams.employeeleaveattendance.service.AttendanceService;
-import com.elams.employeeleaveattendance.service.LeaveRequestService;
-import com.elams.employeeleaveattendance.service.PayrollSummaryService;
+import com.elams.employeeleaveattendance.service.HRReportService;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,21 +14,12 @@ import java.time.Year;
 @RequestMapping("/hr/reports")
 public class HRReportController {
 
-    private final EmployeeService employeeService;
-    private final AttendanceService attendanceService;
-    private final LeaveRequestService leaveRequestService;
-    private final PayrollSummaryService payrollSummaryService;
+    private final HRReportService hrReportService;
 
     public HRReportController(
-            EmployeeService employeeService,
-            AttendanceService attendanceService,
-            LeaveRequestService leaveRequestService,
-            PayrollSummaryService payrollSummaryService) {
+            HRReportService hrReportService) {
 
-        this.employeeService = employeeService;
-        this.attendanceService = attendanceService;
-        this.leaveRequestService = leaveRequestService;
-        this.payrollSummaryService = payrollSummaryService;
+        this.hrReportService = hrReportService;
     }
 
     // Display HR reports
@@ -54,25 +42,24 @@ public class HRReportController {
             month = date.getMonthValue();
         }
 
+        HRReportService.HRReportData reportData =
+                hrReportService.getReportData(
+                        date, year, month);
+
         model.addAttribute(
-                "employees",
-                employeeService.getAllEmployees()
-        );
+                "employees", reportData.employees());
 
         model.addAttribute(
                 "attendanceRecords",
-                attendanceService.getAttendanceByDate(date)
-        );
+                reportData.attendanceRecords());
 
         model.addAttribute(
                 "leaveRequests",
-                leaveRequestService.getAllLeaveRequests()
-        );
+                reportData.leaveRequests());
 
         model.addAttribute(
                 "payrollSummaries",
-                payrollSummaryService.getMonthlyPayrollSummaries(year, month)
-        );
+                reportData.payrollSummaries());
 
         model.addAttribute("selectedDate", date);
         model.addAttribute("selectedYear", year);
