@@ -1,6 +1,7 @@
 
 package com.elams.employeeleaveattendance.service;
 
+import com.elams.employeeleaveattendance.dto.LeaveRequestData;
 import com.elams.employeeleaveattendance.entity.Employee;
 import com.elams.employeeleaveattendance.entity.LeaveBalance;
 import com.elams.employeeleaveattendance.entity.LeaveRequest;
@@ -52,12 +53,13 @@ public class LeaveRequestService {
 
     // Submit a leave request
     @Transactional
-    public LeaveRequest submitLeaveRequest(
-            Long employeeId,
-            Long leaveTypeId,
-            LocalDate startDate,
-            LocalDate endDate,
-            String reason) {
+    public LeaveRequest submitLeaveRequest(LeaveRequestData data) {
+
+        Long employeeId = data.employeeId();
+        Long leaveTypeId = data.leaveTypeId();
+        LocalDate startDate = data.startDate();
+        LocalDate endDate = data.endDate();
+        String reason = data.reason();
 
         Employee employee = employeeRepository.findById(employeeId)
                 .orElseThrow(() -> new IllegalArgumentException(
@@ -328,10 +330,7 @@ public class LeaveRequestService {
 
         while (!date.isAfter(endDate)) {
 
-            DayOfWeek day = date.getDayOfWeek();
-
-            if (day != DayOfWeek.SATURDAY
-                    && day != DayOfWeek.SUNDAY) {
+            if (isWorkingDay(date)) {
 
                 int year = date.getYear();
 
@@ -345,5 +344,13 @@ public class LeaveRequestService {
         }
 
         return daysByYear;
+    }
+
+    private boolean isWorkingDay(LocalDate date) {
+
+        DayOfWeek day = date.getDayOfWeek();
+
+        return day != DayOfWeek.SATURDAY
+                && day != DayOfWeek.SUNDAY;
     }
 }
