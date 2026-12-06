@@ -55,18 +55,12 @@ public class PayrollSummaryService {
                     "Payroll summary already exists for this employee and month.");
         }
 
-        BigDecimal netSalary = grossSalary.subtract(deductions);
-
-        validateSalaryPrecision(netSalary, "Net salary");
-
         PayrollSummary summary = new PayrollSummary();
 
         summary.setEmployee(employee);
-        summary.setMonth(month);
-        summary.setYear(year);
-        summary.setGrossSalary(grossSalary);
-        summary.setDeductions(deductions);
-        summary.setNetSalary(netSalary);
+
+        applyPayrollDetails(
+                summary, month, year, grossSalary, deductions);
 
         return payrollSummaryRepository.save(summary);
     }
@@ -124,6 +118,20 @@ public class PayrollSummaryService {
                     "Another payroll summary already exists for this employee and month.");
         }
 
+        applyPayrollDetails(
+                summary, month, year, grossSalary, deductions);
+
+        return payrollSummaryRepository.save(summary);
+    }
+
+    // Apply common payroll details during creation and update
+    private void applyPayrollDetails(
+            PayrollSummary summary,
+            Integer month,
+            Integer year,
+            BigDecimal grossSalary,
+            BigDecimal deductions) {
+
         BigDecimal netSalary = grossSalary.subtract(deductions);
 
         validateSalaryPrecision(netSalary, "Net salary");
@@ -133,8 +141,6 @@ public class PayrollSummaryService {
         summary.setGrossSalary(grossSalary);
         summary.setDeductions(deductions);
         summary.setNetSalary(netSalary);
-
-        return payrollSummaryRepository.save(summary);
     }
 
     // Validate month and year
