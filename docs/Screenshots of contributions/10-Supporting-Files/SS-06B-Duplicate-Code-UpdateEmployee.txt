@@ -1,0 +1,60 @@
+@Transactional
+        public Employee addEmployee(Employee employee) {
+
+                validateEmployee(employee);
+
+                employee.setEmployeeCode(employee.getEmployeeCode().trim());
+                employee.setFullName(employee.getFullName().trim());
+                employee.setEmail(employee.getEmail().trim());
+                employee.setDepartment(employee.getDepartment().trim());
+
+                if (employeeRepository.findByEmployeeCode(
+                                employee.getEmployeeCode()).isPresent()) {
+
+                        throw new IllegalArgumentException(
+                                        "Employee code already exists.");
+                }
+
+                if (employeeRepository.findByEmail(
+                                employee.getEmail()).isPresent()) {
+
+                        throw new IllegalArgumentException(
+                                        "Email address already exists.");
+                }
+
+                employee.setActive(true);
+
+                return employeeRepository.save(employee);
+        }
+
+        @Transactional
+        public Employee updateEmployee(
+                        Long id,
+                        Employee updatedEmployee) {
+
+                validateEmployee(updatedEmployee);
+
+                Employee existingEmployee = employeeRepository.findById(id)
+                                .orElseThrow(() -> new IllegalArgumentException(
+                                                "Employee not found."));
+
+                String employeeCode = updatedEmployee.getEmployeeCode().trim();
+                String email = updatedEmployee.getEmail().trim();
+
+                Optional<Employee> employeeWithCode = employeeRepository.findByEmployeeCode(employeeCode);
+
+                if (employeeWithCode.isPresent()
+                                && !employeeWithCode.get().getId().equals(id)) {
+
+                        throw new IllegalArgumentException(
+                                        "Employee code already exists.");
+                }
+
+                Optional<Employee> employeeWithEmail = employeeRepository.findByEmail(email);
+
+                if (employeeWithEmail.isPresent()
+                                && !employeeWithEmail.get().getId().equals(id)) {
+
+                        throw new IllegalArgumentException(
+                                        "Email address already exists.");
+                }

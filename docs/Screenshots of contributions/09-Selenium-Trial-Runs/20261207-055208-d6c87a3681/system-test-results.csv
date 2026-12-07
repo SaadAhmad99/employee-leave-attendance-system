@@ -1,0 +1,15 @@
+﻿Test ID,Scenario,Status,Screenshot,Details
+ST-01,HR-Admin-Login,PASS,ST-01-HR-Admin-Login.png,
+ST-02,Employee-Creation,FAIL,ST-02-Employee-Creation-FAIL.png,"ElementClickInterceptedException: Message: element click intercepted: Element is not clickable at point (402, 766)"
+ST-03,Employee-Account,BLOCKED,,Setup or preceding workflow step failed
+ST-04,Attendance-Recording,BLOCKED,,Setup or preceding workflow step failed
+ST-05,Leave-Allocation,BLOCKED,,Setup or preceding workflow step failed
+ST-06,Employee-Login,BLOCKED,,Setup or preceding workflow step failed
+ST-07,Leave-Submission,BLOCKED,,Setup or preceding workflow step failed
+ST-08,Leave-Approval,BLOCKED,,Setup or preceding workflow step failed
+ST-09,Remaining-Leave-Balance,BLOCKED,,Setup or preceding workflow step failed
+ST-10,Leave-Rejection,BLOCKED,,Setup or preceding workflow step failed
+ST-11,Payroll,BLOCKED,,Setup or preceding workflow step failed
+ST-12,HR-Reports,BLOCKED,,Setup or preceding workflow step failed
+ST-13,Access-Denied,BLOCKED,,Setup or preceding workflow step failed
+ST-14,Logout,BLOCKED,,Setup or preceding workflow step failed
