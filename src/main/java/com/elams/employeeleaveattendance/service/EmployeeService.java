@@ -32,10 +32,8 @@ public class EmployeeService {
 
     // Return only active employees for forms that create new records.
     public List<Employee> getActiveEmployees() {
-        return employeeRepository.findAll().stream()
-                .filter(employee -> Boolean.TRUE.equals(employee.getActive()))
-                .toList();
-    }
+    return employeeRepository.findByActiveTrue();
+}
 
     public Optional<Employee> getEmployeeById(Long id) {
         return employeeRepository.findById(id);
