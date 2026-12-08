@@ -75,4 +75,42 @@ class AttendanceServiceTest {
                 () -> attendanceService.recordAttendance(10L, LocalDate.now().minusDays(1), AttendanceStatus.PRESENT));
         verify(attendanceRepository, never()).save(any());
     }
+
+@Test
+void rejectsMissingAttendanceDate() {
+    assertEquals("Attendance date is required.",
+            assertThrows(IllegalArgumentException.class,
+                    () -> attendanceService.recordAttendance(
+                            10L, null, AttendanceStatus.PRESENT))
+                    .getMessage());
+
+    verifyNoInteractions(employeeRepository, attendanceRepository);
+}
+
+@Test
+void rejectsMissingAttendanceStatus() {
+    assertEquals("Attendance status is required.",
+            assertThrows(IllegalArgumentException.class,
+                    () -> attendanceService.recordAttendance(
+                            10L, LocalDate.now(), null))
+                    .getMessage());
+
+    verifyNoInteractions(employeeRepository, attendanceRepository);
+}
+
+@Test
+void rejectsMissingEmployee() {
+    when(employeeRepository.findById(10L))
+            .thenReturn(Optional.empty());
+
+    assertEquals("Employee not found.",
+            assertThrows(IllegalArgumentException.class,
+                    () -> attendanceService.recordAttendance(
+                            10L, LocalDate.now(),
+                            AttendanceStatus.PRESENT))
+                    .getMessage());
+
+    verifyNoInteractions(attendanceRepository);
+}
+
 }

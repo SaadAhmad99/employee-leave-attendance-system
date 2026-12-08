@@ -18,4 +18,5 @@ public interface EmployeeRepository
 
     List<Employee> findByDepartmentContainingIgnoreCase(String department);
 
+    List<Employee> findByActiveTrue();
 }

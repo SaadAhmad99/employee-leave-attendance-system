@@ -1,0 +1,52 @@
+Traceback (most recent call last):
+  File "D:\Projects\ELAMS-System-Testing\ELAMS-System-Testing.py", line 168, in execute
+    fn()
+    ~~^^
+  File "D:\Projects\ELAMS-System-Testing\ELAMS-System-Testing.py", line 331, in <lambda>
+    execute(1, admin, lambda: login(admin, admin_name, admin_password, True))
+                              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\ELAMS-System-Testing\ELAMS-System-Testing.py", line 102, in login
+    go(driver, '/login')
+    ~~^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\ELAMS-System-Testing\ELAMS-System-Testing.py", line 41, in go
+    driver.get(BASE + path)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\Admin\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\remote\webdriver.py", line 589, in get
+    self.execute(Command.GET, {"url": url})
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\remote\webdriver.py", line 569, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Admin\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\remote\errorhandler.py", line 234, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+  (Session info: chrome=158.0.8127.38)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff6f8622c85]
+	(No symbol) [0x7ff6f8524b20]
+	(No symbol) [0x7ff6f8394313]
+	(No symbol) [0x7ff6f8b6a1ec]
+	(No symbol) [0x7ff6f8389709]
+	(No symbol) [0x7ff6f88e85ca]
+	(No symbol) [0x7ff6f88e79b7]
+	(No symbol) [0x7ff6f88e7a7b]
+	(No symbol) [0x7ff6f8386e1d]
+	(No symbol) [0x7ff6f8387d42]
+	(No symbol) [0x7ff6f83957d0]
+	(No symbol) [0x7ff6f83c9474]
+	(No symbol) [0x7ff6f83bf68a]
+	(No symbol) [0x7ff6f83c8551]
+	(No symbol) [0x7ff6f83ad3f1]
+	(No symbol) [0x7ff6f83ae723]
+	(No symbol) [0x7ff6f8a86cdf]
+	(No symbol) [0x7ff6f8aa83b8]
+	(No symbol) [0x7ff6f8a9ca88]
+	(No symbol) [0x7ff6f874aede]
+	(No symbol) [0x7ff6f8534003]
+	(No symbol) [0x7ff6f852ebd4]
+	(No symbol) [0x7ff6f852ed64]
+	(No symbol) [0x7ff6f851796c]
+	(No symbol) [0x7ff89bafdda7]
+	(No symbol) [0x7ff89d239c5c]
+

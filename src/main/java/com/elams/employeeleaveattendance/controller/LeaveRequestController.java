@@ -2,6 +2,7 @@
 package com.elams.employeeleaveattendance.controller;
 
 import com.elams.employeeleaveattendance.dto.LeaveRequestDTO;
+import com.elams.employeeleaveattendance.dto.LeaveRequestData;
 import com.elams.employeeleaveattendance.entity.Employee;
 import com.elams.employeeleaveattendance.entity.User;
 import com.elams.employeeleaveattendance.service.LeaveRequestService;
@@ -89,16 +90,18 @@ public class LeaveRequestController {
         }
 
         try {
+
             Employee employee =
                     currentUserService.getCurrentEmployee(authentication);
 
-            leaveRequestService.submitLeaveRequest(
+            LeaveRequestData data = new LeaveRequestData(
                     employee.getId(),
                     leaveRequestDTO.getLeaveTypeId(),
                     leaveRequestDTO.getStartDate(),
                     leaveRequestDTO.getEndDate(),
-                    leaveRequestDTO.getReason()
-            );
+                    leaveRequestDTO.getReason());
+
+            leaveRequestService.submitLeaveRequest(data);
 
             return "redirect:/leave-requests/my";
 
