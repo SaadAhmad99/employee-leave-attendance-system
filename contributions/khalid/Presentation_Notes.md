@@ -1,0 +1,33 @@
+# ELAMS — Presentation notes for Chapters 2, 3 and 4
+**Presenter:** Khalid Khan (24P-3004) · **Scope:** Requirements, System Design, Architecture
+
+## Slide 1 — Title and scope
+"My contribution is Chapters 2, 3 and 4: requirements, system design and software architecture. I reviewed the existing chapter material against the actual Spring Boot project, its MySQL schema, entity classes, services and security configuration, then corrected only what the evidence showed was inaccurate or incomplete. I did not implement application features, change the database, or write the implementation, testing or deployment chapters."
+
+## Slide 2 — Chapter 2: what the system must do
+"ELAMS replaces manual attendance registers and leave forms with two self-service roles. HR/Admin manages employees, employee login accounts, leave types, yearly leave balances, attendance, payroll summaries and HR reports. Employees log in, view their own attendance, submit leave requests, see their request status and see their balance. Sixteen functional requirements, FR-01 to FR-16, cover login and role enforcement, employee and account management, leave types, attendance recording and duplicate prevention, leave submission, weekend counting, overlap checks, approval or rejection with approval-only balance deduction, payroll summaries and HR reports. The non-functional requirements are deliberately qualitative: security with BCrypt and role-based URLs, integrity with foreign keys and unique constraints, usability, maintainability through layered packages, reliability through transactions, and performance for small administrative workloads — no invented benchmark numbers."
+
+## Slide 3 — Chapter 2: rules, use cases and traceability
+"The nine core business rules are explicit: only HR/Admin records attendance; statuses are PRESENT, ABSENT, LATE and HALF_DAY; one attendance row per employee and date; leave requests are PENDING, APPROVED or REJECTED; requests are full-day; weekends are excluded but public holidays are not; balance is deducted on approval, not submission; payroll is a summary only. The use-case diagram maps these to actor goals, and the traceability matrix connects each requirement to a design artefact, a real controller/service/repository/template location and test evidence. Two review findings: the supplied diagram wrongly let an Employee view HR reports — removed because `/hr/reports/**` is HR-only; and FR-05 'maintain leave types' is only partly implemented because leave types can be created and listed but not edited or deactivated."
+
+## Slide 4 — Chapter 3: design model
+"The analysis model becomes a design of seven persistent entities — Employee, User, Attendance, LeaveType, LeaveRequest, LeaveBalance and PayrollSummary — plus three enumerations: Role, AttendanceStatus and LeaveStatus. Employee owns attendance, balances, leave requests and payroll summaries; User is an optional one-to-one login identity linked to an employee and may be the reviewer of a leave request; LeaveType classifies requests and balances. Controllers translate HTTP requests, services enforce rules, repositories handle persistence, DTOs carry form data, and entities map to MySQL. I checked the class diagram's attributes and multiplicities against the entity classes and the ER diagram against the SQL script: table names, keys, foreign keys and unique constraints all agree."
+
+## Slide 5 — Chapter 3: workflows
+"Submission: the employee's form is bound and validated, the controller resolves the current employee, and the service validates active employee and leave type, dates, reason and overlap, counts weekdays per calendar year, checks each year's balance, then saves a PENDING request with no deduction. Approval: the request is locked pessimistically, the reviewer must be an enabled HR/Admin user, balances are locked per year, remaining days are checked, used days are incremented, and status, reviewer and review time are updated in the same transaction. Rejection changes status only. Attendance: HR/Admin selects an active employee, date and status; duplicates are rejected in the service and by the database unique constraint. The sequence and activity diagrams were verified against these service methods."
+
+## Slide 6 — Chapter 4: selected architecture
+"ELAMS is a layered monolith deployed as one Spring Boot application. The request flow is browser → Spring MVC controller → service → Spring Data JPA repository → MySQL, with Thymeleaf rendering HTML on the server. Spring Security authenticates through `CustomUserDetailsService` and BCrypt and authorizes URLs by role; logging and validation are cross-cutting. The architecture is appropriate because all modules share one database, so the approval update of request, balance and reviewer metadata stays in one local transaction, and because a small team can develop and deploy one codebase."
+
+## Slide 7 — Chapter 4: alternatives and decision
+"We compared the layered monolith with a two-tier design, where business rules sit in the web/data-access tier, and with microservices. The layered monolith scores best for maintainability, local transaction consistency, deployment simplicity and testability; two-tier is simple but mixes responsibilities; microservices scale independently but add distributed transactions, service discovery, deployment and operational cost. The decision is a scope trade-off, not a universal claim. The corrected comparison figure now uses the same 'Two-tier' label as the chapter."
+
+## Likely questions and short answers
+- **Why not microservices?** One shared database, one team, one deployment; a saga for a three-record approval update would be unjustified overhead.
+- **Why not two-tier?** Leave approval and balance deduction need a tested service boundary and one transaction; placing rules in controllers would weaken testability and reuse.
+- **Is balance deducted when a request is submitted?** No. Submission only checks the balance; `approveLeaveRequest()` deducts inside the transaction.
+- **Are public holidays excluded?** No. Only Saturdays and Sundays are skipped.
+- **Can an employee record attendance?** No. Only view their own; recording is HR/Admin-only in `SecurityConfig`.
+- **Does payroll pay salaries?** No. It computes and stores gross, deductions and net summary only.
+- **Why is FR-05 flagged?** The service supports create/list of leave types but no edit or deactivate; documented rather than silently claimed as complete.
+- **Did you change code or the database?** No. Only reviewed chapter documents, a CHANGELOG, presentation notes and two corrected diagram images.
